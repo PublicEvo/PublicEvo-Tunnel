@@ -1,48 +1,48 @@
 # PublicEvo Tunnel Client Mods
 
-Client-side mods that let players connect to `publicevo.online:25565` normally, while the blocked Minecraft TCP traffic is carried through an encrypted WSS tunnel.
+Клиентские моды, которые позволяют игрокам подключаться к `publicevo.online:25565` как обычно, но отправляют заблокированный Minecraft TCP-трафик через зашифрованный WSS-туннель.
 
-## Supported Clients
+## Поддерживаемые клиенты
 
-| Loader | Minecraft | Java | Project |
+| Лоадер | Minecraft | Java | Проект |
 | --- | --- | --- | --- |
 | Forge/FML | `1.6.4` | `8+` | `forge-1.6.4-publicevo-tunnel/` |
-| Fabric | stable `1.20` through `26.1.2` | `17+` | `fabric-publicevo-tunnel/` |
+| Fabric | stable `1.20` - `26.1.2` | `17+` | `fabric-publicevo-tunnel/` |
 
-## How It Works
+## Как это работает
 
-The mod starts a small local tunnel inside the Minecraft process. When the client tries to connect to `publicevo.online:25565`, only that connection is redirected into the local tunnel.
+Мод запускает небольшой локальный туннель прямо внутри процесса Minecraft. Когда клиент пытается подключиться к `publicevo.online:25565`, только это подключение перенаправляется в локальный туннель.
 
-The tunnel opens:
+Туннель открывает соединение:
 
 ```text
 wss://publicevo.online:8443/modernbridge
 ```
 
-Minecraft packets are then passed through that encrypted WebSocket connection to the hosted ModernBridge proxy. Other multiplayer servers are not touched.
+После этого Minecraft-пакеты идут через зашифрованное WebSocket-соединение до hosted ModernBridge proxy. Другие multiplayer-серверы мод не трогает.
 
-## Player Install
+## Установка игроку
 
-1. Install the right loader for the Minecraft version: Forge for `1.6.4`, Fabric for modern clients.
-2. Drop the matching jar into `.minecraft/mods`.
-3. Add the server in Minecraft as usual:
+1. Установить нужный loader: Forge для `1.6.4`, Fabric для современных клиентов.
+2. Положить подходящий jar в `.minecraft/mods`.
+3. Добавить сервер в Minecraft как обычно:
 
 ```text
 publicevo.online:25565
 ```
 
-No config file, JVM argument, local proxy app, or launcher parameter is needed.
+Никаких config-файлов, JVM-аргументов, локальных proxy-приложений или параметров launcher не нужно.
 
-## Build
+## Сборка
 
-Run from the repository root:
+Запускать из корня репозитория:
 
 ```bash
-./ViaProxyBeta2Release/gradlew -p client-mods/fabric-publicevo-tunnel build
+gradlew -p client-mods/fabric-publicevo-tunnel build
 mvn -q -DskipTests package -f client-mods/forge-1.6.4-publicevo-tunnel/pom.xml
 ```
 
-Build outputs:
+Готовые файлы:
 
 ```text
 client-mods/fabric-publicevo-tunnel/build/libs/publicevo-tunnel-fabric-0.1.0.jar
