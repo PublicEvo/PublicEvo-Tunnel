@@ -2,12 +2,12 @@
 
 Client-side Forge/FML mod for Minecraft `1.6.4`.
 
-Requires Java `8+`.
+Requires Java `7+`.
 
 Player setup:
 
 1. Install Forge for Minecraft `1.6.4`.
-2. Put `publicevo-tunnel-forge164-0.1.0.jar` into `.minecraft/mods`.
+2. Put `publicevo-tunnel-forge164-0.1.1.jar` into `.minecraft/mods`.
 3. Start the game.
 4. Add the normal server address:
 
@@ -33,5 +33,5 @@ mvn -q -DskipTests package -f client-mods/forge-1.6.4-publicevo-tunnel/pom.xml
 The distributable jar is:
 
 ```text
-client-mods/forge-1.6.4-publicevo-tunnel/target/publicevo-tunnel-forge164-0.1.0.jar
+client-mods/forge-1.6.4-publicevo-tunnel/target/publicevo-tunnel-forge164-0.1.1.jar
 ```

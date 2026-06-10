@@ -13,4 +13,9 @@ public @interface Mod {
     String name() default "";
 
     String version() default "";
+
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.METHOD)
+    @interface EventHandler {
+    }
 }

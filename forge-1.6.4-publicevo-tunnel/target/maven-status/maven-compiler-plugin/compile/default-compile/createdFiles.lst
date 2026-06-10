@@ -5,10 +5,13 @@ cpw/mods/fml/common/Mod.class
 dev/modernbridge/forge164/RedirectingSocketImplFactory.class
 dev/modernbridge/forge164/LegacyPublicEvoTunnel$1.class
 dev/modernbridge/forge164/LegacyWebSocketTunnelConnection$Frame.class
+cpw/mods/fml/common/network/NetworkMod.class
 dev/modernbridge/forge164/LegacyLocalTunnelServer$1.class
 dev/modernbridge/forge164/LegacyLocalTunnelServer.class
 dev/modernbridge/forge164/LegacyWebSocketTunnelConnection$TrustAllX509TrustManager.class
 dev/modernbridge/forge164/LegacyPublicEvoTunnel.class
 dev/modernbridge/forge164/RedirectingSocketImpl.class
 dev/modernbridge/forge164/PublicEvoTunnelMod.class
+cpw/mods/fml/common/Mod$EventHandler.class
+cpw/mods/fml/common/event/FMLPreInitializationEvent.class
 dev/modernbridge/forge164/LegacyLocalTunnelServer$NamedThreadFactory.class

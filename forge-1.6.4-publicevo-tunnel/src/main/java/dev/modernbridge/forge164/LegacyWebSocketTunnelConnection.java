@@ -7,10 +7,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.Socket;
-import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
-import java.util.Base64;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocket;
@@ -26,6 +24,8 @@ final class LegacyWebSocketTunnelConnection implements Runnable {
     private static final int OPCODE_PING = 0x9;
     private static final int OPCODE_PONG = 0xA;
     private static final int MAX_FRAME_BYTES = 16 * 1024 * 1024;
+    private static final char[] BASE64 =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".toCharArray();
 
     private final Socket localSocket;
     private final AtomicBoolean closing = new AtomicBoolean(false);
@@ -158,7 +158,7 @@ final class LegacyWebSocketTunnelConnection implements Runnable {
     private static void writeHandshake(OutputStream out) throws IOException {
         byte[] nonce = new byte[16];
         RANDOM.nextBytes(nonce);
-        String key = Base64.getEncoder().encodeToString(nonce);
+        String key = base64Encode(nonce);
         String hostHeader = LegacyTunnelConfig.PUBLIC_HOST + ":" + LegacyTunnelConfig.TUNNEL_PORT;
         String request = "GET " + LegacyTunnelConfig.TUNNEL_PATH + " HTTP/1.1\r\n"
             + "Host: " + hostHeader + "\r\n"
@@ -167,7 +167,7 @@ final class LegacyWebSocketTunnelConnection implements Runnable {
             + "Sec-WebSocket-Key: " + key + "\r\n"
             + "Sec-WebSocket-Version: 13\r\n"
             + "\r\n";
-        out.write(request.getBytes(StandardCharsets.US_ASCII));
+        out.write(request.getBytes("US-ASCII"));
         out.flush();
     }
 
@@ -184,13 +184,28 @@ final class LegacyWebSocketTunnelConnection implements Runnable {
             if (value == marker[matched]) {
                 matched++;
                 if (matched == marker.length) {
-                    return new String(buffer.toByteArray(), StandardCharsets.US_ASCII);
+                    return new String(buffer.toByteArray(), "US-ASCII");
                 }
             } else {
                 matched = value == marker[0] ? 1 : 0;
             }
         }
         throw new IOException("WSS upgrade response is too large");
+    }
+
+    private static String base64Encode(byte[] bytes) {
+        StringBuilder encoded = new StringBuilder(((bytes.length + 2) / 3) * 4);
+        for (int i = 0; i < bytes.length; i += 3) {
+            int b0 = bytes[i] & 0xFF;
+            int b1 = i + 1 < bytes.length ? bytes[i + 1] & 0xFF : 0;
+            int b2 = i + 2 < bytes.length ? bytes[i + 2] & 0xFF : 0;
+
+            encoded.append(BASE64[b0 >>> 2]);
+            encoded.append(BASE64[((b0 & 0x03) << 4) | (b1 >>> 4)]);
+            encoded.append(i + 1 < bytes.length ? BASE64[((b1 & 0x0F) << 2) | (b2 >>> 6)] : '=');
+            encoded.append(i + 2 < bytes.length ? BASE64[b2 & 0x3F] : '=');
+        }
+        return encoded.toString();
     }
 
     private static String firstHeaderLine(String response) {

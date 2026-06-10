@@ -1,4 +1,6 @@
 /Users/potryasas/Documents/GitHub/ModernBridge/client-mods/forge-1.6.4-publicevo-tunnel/src/main/java/cpw/mods/fml/common/Mod.java
+/Users/potryasas/Documents/GitHub/ModernBridge/client-mods/forge-1.6.4-publicevo-tunnel/src/main/java/cpw/mods/fml/common/event/FMLPreInitializationEvent.java
+/Users/potryasas/Documents/GitHub/ModernBridge/client-mods/forge-1.6.4-publicevo-tunnel/src/main/java/cpw/mods/fml/common/network/NetworkMod.java
 /Users/potryasas/Documents/GitHub/ModernBridge/client-mods/forge-1.6.4-publicevo-tunnel/src/main/java/dev/modernbridge/forge164/LegacyLocalTunnelServer.java
 /Users/potryasas/Documents/GitHub/ModernBridge/client-mods/forge-1.6.4-publicevo-tunnel/src/main/java/dev/modernbridge/forge164/LegacyPublicEvoTunnel.java
 /Users/potryasas/Documents/GitHub/ModernBridge/client-mods/forge-1.6.4-publicevo-tunnel/src/main/java/dev/modernbridge/forge164/LegacyTunnelConfig.java
