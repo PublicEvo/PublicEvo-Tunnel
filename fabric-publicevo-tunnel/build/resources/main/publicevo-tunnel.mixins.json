@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.modernbridge.fabric.tunnel.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BootstrapRedirectMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

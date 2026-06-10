@@ -1,0 +1,86 @@
+plugins {
+    id "fabric-loom" version "${loom_version}"
+    id "maven-publish"
+}
+
+version = project.mod_version
+group = project.maven_group
+def archiveBaseName = project.archives_base_name
+def expandedVersion = project.version.toString()
+
+base {
+    archivesName = archiveBaseName
+}
+
+def fabricTargets = [
+    "1.20",
+    "1.20.1",
+    "1.20.2",
+    "1.20.3",
+    "1.20.4",
+    "1.20.5",
+    "1.20.6",
+    "1.21",
+    "1.21.1",
+    "1.21.2",
+    "1.21.3",
+    "1.21.4",
+    "1.21.5",
+    "1.21.6",
+    "1.21.7",
+    "1.21.8",
+    "1.21.9",
+    "1.21.10",
+    "1.21.11",
+    "26.1",
+    "26.1.1",
+    "26.1.2"
+]
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = "UTF-8"
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+processResources {
+    inputs.property "version", expandedVersion
+
+    filesMatching("fabric.mod.json") {
+        expand "version": expandedVersion
+    }
+}
+
+tasks.register("versionedJars") {
+    dependsOn tasks.remapJar
+    outputs.dir layout.buildDirectory.dir("versioned")
+
+    doLast {
+        def sourceJar = tasks.remapJar.archiveFile.get().asFile
+        def outputDir = layout.buildDirectory.dir("versioned").get().asFile
+        outputDir.mkdirs()
+
+        fabricTargets.each { minecraftVersion ->
+            copy {
+                from sourceJar
+                into outputDir
+                rename { "${archiveBaseName}-${minecraftVersion}-${expandedVersion}.jar" }
+            }
+        }
+    }
+}
+
+tasks.named("build") {
+    dependsOn tasks.named("versionedJars")
+}

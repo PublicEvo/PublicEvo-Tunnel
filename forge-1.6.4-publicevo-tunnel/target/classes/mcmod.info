@@ -1,0 +1,18 @@
+[
+  {
+    "modid": "publicevo_tunnel",
+    "name": "PublicEvo Tunnel",
+    "description": "Automatically tunnels PublicEvo Minecraft traffic over WSS.",
+    "version": "0.1.0",
+    "mcversion": "1.6.4",
+    "url": "",
+    "updateUrl": "",
+    "authorList": [
+      "potryasas"
+    ],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "parent": ""
+  }
+]

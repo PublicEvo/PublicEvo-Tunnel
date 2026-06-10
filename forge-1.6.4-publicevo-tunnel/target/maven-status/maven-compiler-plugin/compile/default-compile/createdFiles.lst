@@ -1,0 +1,14 @@
+dev/modernbridge/forge164/LegacyWebSocketTunnelConnection$1.class
+dev/modernbridge/forge164/LegacyWebSocketTunnelConnection.class
+dev/modernbridge/forge164/LegacyTunnelConfig.class
+cpw/mods/fml/common/Mod.class
+dev/modernbridge/forge164/RedirectingSocketImplFactory.class
+dev/modernbridge/forge164/LegacyPublicEvoTunnel$1.class
+dev/modernbridge/forge164/LegacyWebSocketTunnelConnection$Frame.class
+dev/modernbridge/forge164/LegacyLocalTunnelServer$1.class
+dev/modernbridge/forge164/LegacyLocalTunnelServer.class
+dev/modernbridge/forge164/LegacyWebSocketTunnelConnection$TrustAllX509TrustManager.class
+dev/modernbridge/forge164/LegacyPublicEvoTunnel.class
+dev/modernbridge/forge164/RedirectingSocketImpl.class
+dev/modernbridge/forge164/PublicEvoTunnelMod.class
+dev/modernbridge/forge164/LegacyLocalTunnelServer$NamedThreadFactory.class
